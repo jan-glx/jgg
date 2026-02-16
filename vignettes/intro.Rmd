@@ -1,6 +1,8 @@
 ---
 title: "intro"
-output: rmarkdown::html_vignette
+output:
+  rmarkdown::html_vignette:
+    keep_md: true
 vignette: >
   %\VignetteIndexEntry{intro}
   %\VignetteEngine{knitr::rmarkdown}
@@ -37,3 +39,25 @@ ggplot(df, aes(x, y, fill = group)) +
 ```
 
 The gap size is specified in data units. Note that total bar heights no longer correspond to the sum of the underlying values; this position adjustment is intended for presentation only.
+
+## Split columns
+
+
+
+## Split columns
+
+```{r split-col-example}
+library(ggplot2)
+library(jgg)
+
+df <- data.frame(
+  x = c("A","B","C"),
+  y = c(3,5,4),
+  fill1 = c("white","grey80","grey60"),
+  fill2 = c("grey60","white","grey30")
+)
+
+ggplot(df, aes(x, y, fill1 = fill1, fill2 = fill2)) +
+  geom_split_col(colour = "black") +
+  scale_fill_identity()
+```
