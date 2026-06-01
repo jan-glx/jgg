@@ -24,7 +24,7 @@ library(jgg)
 
 `position_stack_gap()` behaves like `position_stack()` but inserts a fixed vertical gap between stacked segments. This can be useful for schematic or overview figures where individual components should be visually separated.
 
-```{r stack-gap-example, fig.width=5, fig.height=4}
+```{r stack-gap-example, fig.width=5, fig.height=4, fig.alt="Stacked bar chart with visible gaps between colored segments for groups g1, g2, and g3 across categories A and B."}
 library(ggplot2)
 library(jgg)
 
@@ -42,11 +42,7 @@ The gap size is specified in data units. Note that total bar heights no longer c
 
 ## Split columns
 
-
-
-## Split columns
-
-```{r split-col-example}
+```{r split-col-example, fig.alt="Bar chart with three columns whose rectangles are split diagonally into two differently filled triangles."}
 library(ggplot2)
 library(jgg)
 
