@@ -4,8 +4,21 @@
 #' Inherits stacking and dodging behaviour from geom_bar().
 #'
 #' @inheritParams ggplot2::geom_col
-#' @param fill1 Fill colour for first triangle.
-#' @param fill2 Fill colour for second triangle.
+#' @param stat The statistical transformation to use on the data.
+#'
+#' @section Aesthetics:
+#' `geom_split_col()` understands the following aesthetics (required aesthetics
+#' are in bold):
+#'
+#' - **x**
+#' - **y**
+#' - **fill1**: fill colour for the first triangle
+#' - **fill2**: fill colour for the second triangle
+#' - colour
+#' - linewidth
+#' - linetype
+#' - alpha
+#' - width
 #'
 #' @examples
 #' df <- data.frame(
@@ -75,7 +88,7 @@ GeomSplitCol <- ggproto(
         tri1 <- data.frame(
           x = c(d$xmin, d$xmax, d$xmin),
           y = c(d$ymin, d$ymax, d$ymax),
-          group = paste0(i, "_1"),
+          group = 2L * i - 1L,
           fill = as.character(d$fill1),
           colour = d$colour,
           linewidth = d$linewidth,
@@ -86,7 +99,7 @@ GeomSplitCol <- ggproto(
         tri2 <- data.frame(
           x = c(d$xmin, d$xmax, d$xmax),
           y = c(d$ymin, d$ymin, d$ymax),
-          group = paste0(i, "_2"),
+          group = 2L * i,
           fill = as.character(d$fill2),
           colour = d$colour,
           linewidth = d$linewidth,

@@ -37,6 +37,8 @@ the plot data. The return value must be a \code{data.frame}, and
 will be used as the layer data. A \code{function} can be created
 from a \code{formula} (e.g. \code{~ head(.x, 10)}).}
 
+\item{stat}{The statistical transformation to use on the data.}
+
 \item{position}{A position adjustment to use on the data for this layer. This
 can be used in various ways, including to prevent overplotting and
 improving the display. The \code{position} argument accepts the following:
@@ -99,15 +101,28 @@ but unobserved levels are omitted.}
 rather than combining with them. This is most useful for helper functions
 that define both data and aesthetics and shouldn't inherit behaviour from
 the default plot specification, e.g. \code{\link[ggplot2:annotation_borders]{annotation_borders()}}.}
-
-\item{fill1}{Fill colour for first triangle.}
-
-\item{fill2}{Fill colour for second triangle.}
 }
 \description{
 Draws columns split into two triangles using fill1 and fill2.
 Inherits stacking and dodging behaviour from geom_bar().
 }
+\section{Aesthetics}{
+
+\code{geom_split_col()} understands the following aesthetics (required aesthetics
+are in bold):
+\itemize{
+\item \strong{x}
+\item \strong{y}
+\item \strong{fill1}: fill colour for the first triangle
+\item \strong{fill2}: fill colour for the second triangle
+\item colour
+\item linewidth
+\item linetype
+\item alpha
+\item width
+}
+}
+
 \examples{
 df <- data.frame(
   x = c("A", "B", "C"),
