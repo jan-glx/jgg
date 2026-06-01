@@ -1,5 +1,3 @@
-context("position_stack_gap")
-
 test_that("position_stack_gap computes ymin/ymax with gaps", {
   df <- data.frame(
     x = c(1, 1),

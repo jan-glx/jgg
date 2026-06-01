@@ -1,19 +1,24 @@
 Package: jgg
 Title: Small ggplot2 Extensions
-Version: 0.0.1.9002
+Version: 0.0.1.9003
 Description: Extensions to ggplot2 including brackets and annotations.
 Authors@R: person("Jan", "Gleixner", email = "jan@example.com", role = c("aut", "cre"))
 Author: Jan Gleixner
 Maintainer: Jan Gleixner <jan@example.com>
 License: GPL (>= 3)
+URL: https://jan-glx.github.io/jgg/, https://github.com/jan-glx/jgg
+BugReports: https://github.com/jan-glx/jgg/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Depends: ggplot2 (>= 4.0.0), R (>= 3.3.0)
 Imports: 
     backports (>= 1.5.0),
-    grid
+    grid,
+    rlang
 Suggests: 
     knitr,
-    rmarkdown
+    rmarkdown,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
 VignetteBuilder: knitr
