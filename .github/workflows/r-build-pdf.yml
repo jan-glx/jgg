@@ -21,13 +21,14 @@ jobs:
 
       - name: Install dependencies
         run: |
-          install.packages(c("devtools", "roxygen2", "rmarkdown", "knitr"))
+          install.packages(c("ggplot2", "backports", "rlang", "rmarkdown", "knitr"))
         shell: Rscript {0}
 
-      - name: Build vignettes
+      - name: Build package and vignettes
         run: |
-          devtools::build_vignettes()
-        shell: Rscript {0}
+          R CMD build .
+          mkdir -p build-artifacts
+          tar -xzf jgg_*.tar.gz -C build-artifacts
 
       - name: Update tlmgr
         run: tlmgr update --self
@@ -45,5 +46,6 @@ jobs:
           name: jgg-docs
           path: |
             vignettes/
-            inst/doc/
+            build-artifacts/jgg/inst/doc/
+            jgg_*.tar.gz
             jgg-manual.pdf
